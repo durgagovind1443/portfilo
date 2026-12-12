@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Javvadi Durga Govind | Portfolio</title>
+  <meta name="description" content="Portfolio of Javvadi Durga Govind - B.Tech 2nd Year CSE (Data Science) Student, Web Developer & AI-Assisted Builder." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dark: {
+              950: '#050811',
+              900: '#0a0f1d',
+              800: '#111827',
+              700: '#1e293b',
+            },
+            accent: {
+              cyan: '#06b6d4',
+              blue: '#3b82f6',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #050811;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Background Glow */
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    .glow-orb-1 {
+      position: fixed;
+      top: -10%;
+      left: -10%;
+      width: 450px;
+      height: 450px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.14) 0%, rgba(5, 8, 17, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow-orb-2 {
+      position: fixed;
+      bottom: -15%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, rgba(5, 8, 17, 0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Glass Card & Hover Effects */
+    .glass-card {
+      background: rgba(17, 24, 39, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .glass-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(6, 182, 212, 0.22);
+    }
+
+    /* Page Load Hero Entrance Animations */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-anim {
+      opacity: 0;
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .delay-100 { animation-delay: 0.1s; }
+    .delay-200 { animation-delay: 0.2s; }
+    .delay-300 { animation-delay: 0.3s; }
+    .delay-400 { animation-delay: 0.4s; }
+    .delay-500 { animation-delay: 0.5s; }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gradient Text */
+    .text-gradient {
+      background: linear-gradient(135deg, #22d3ee 0%, #3b82f6 50%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Ambient Glows -->
+  <div class="glow-orb-1"></div>
+  <div class="glow-orb-2"></div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-dark-950/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-mono text-lg font-bold tracking-tight text-white flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        <span>JDG<span class="text-cyan-400">.dev</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#projects" class="hover:text-cyan-400 transition-colors">Live Projects</a>
+        <a href="#sih" class="hover:text-cyan-400 transition-colors">SIH 2026</a>
+        <a href="#skills" class="hover:text-cyan-400 transition-colors">Skills</a>
+        <a href="#education" class="hover:text-cyan-400 transition-colors">Education</a>
+        <a href="#contact" class="hover:text-cyan-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://drive.google.com/file/d/1H6GXakn5AypRb3PyiW-ZX89BsjZbo71n/view?usp=drivesdk"
+           target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500 hover:text-dark-950 transition-all">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Resume</span>
+        </a>
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-white/10 px-6 py-4 space-y-3 text-sm font-medium text-slate-300">
+      <a href="#projects" class="block hover:text-cyan-400">Live Projects</a>
+      <a href="#sih" class="block hover:text-cyan-400">SIH 2026 Decks</a>
+      <a href="#skills" class="block hover:text-cyan-400">Skills & Workflow</a>
+      <a href="#education" class="block hover:text-cyan-400">Education & Leadership</a>
+      <a href="#contact" class="block hover:text-cyan-400">Contact</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 sm:pt-40 sm:pb-28 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="max-w-3xl">
+        <!-- Availability Pill -->
+        <div class="hero-anim delay-100 inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+          </span>
+          Open to Data Science, Analytics & Cybersecurity Internships
+        </div>
+
+        <!-- Name & Headline -->
+        <h1 class="hero-anim delay-200 text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Hi, I’m <span class="text-gradient">Javvadi Durga Govind</span>
+        </h1>
+
+        <p class="hero-anim delay-300 mt-4 text-lg sm:text-xl font-medium text-cyan-300/90">
+          B.Tech 2nd Year – CSE (Data Science) | Web Developer & AI-Assisted Builder
+        </p>
+
+        <!-- Polished Bio -->
+        <p class="hero-anim delay-400 mt-5 text-slate-300 text-base sm:text-lg leading-relaxed">
+          I’m a 2nd-year B.Tech Computer Science &amp; Data Science student at
+          <span class="text-white font-medium">Avanthi Institute of Engineering &amp; Technology</span>.
+          I focus on turning real campus and everyday problems into live, working web applications. Leveraging AI-assisted development workflows, rapid prototyping, and modern web technologies, I take ideas from concept to full deployment—including a real-time college cricket auction portal and a digital campus notice board. Currently looking for Data Science, Analytics, or Cybersecurity internships where I can contribute, learn fast, and build impactful products.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="hero-anim delay-500 mt-8 flex flex-wrap items-center gap-3.5">
+          <a href="https://drive.google.com/file/d/1H6GXakn5AypRb3PyiW-ZX89BsjZbo71n/view?usp=drivesdk"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            View / Download Resume
+          </a>
+
+          <a href="https://github.com/durgagovind1443"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-dark-800 text-slate-200 border border-white/10 hover:border-cyan-400/50 hover:text-white transition-all">
+            <i data-lucide="github" class="w-4 h-4"></i>
+            GitHub
+          </a>
+
+          <a href="https://www.linkedin.com/in/javvadi-durga-govind-28b947394"
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-dark-800 text-slate-200 border border-white/10 hover:border-blue-400/50 hover:text-white transition-all">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            LinkedIn
+          </a>
+
+          <a href="#contact"
+             class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm bg-dark-800/70 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/10 transition-all">
+            <i data-lucide="send" class="w-4 h-4"></i>
+            Contact Me
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Deployed Web Projects Section -->
+    <section id="projects" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">01 / Live Deployments</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Featured Web Applications</h2>
+        </div>
+        <p class="text-sm text-slate-400">Built &amp; deployed live for real campus usage.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Project 1: ACC 2026 -->
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+                <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Live Web App
+              </span>
+              <a href="https://github.com/durgagovind1443" target="_blank" rel="noopener noreferrer"
+                 class="text-slate-400 hover:text-white transition-colors" title="GitHub Repository">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+            </div>
+
+            <h3 class="text-xl font-bold text-white">Avanthi Cricket Carnival (ACC) 2026 Portal</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              An end-to-end tournament registration and real-time player auction platform built for our college cricket carnival. Supports student player registrations categorized batch-wise, team leader login &amp; live player bidding, full admin controls, and a dedicated live projector display mode for real-time auction tracking.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">HTML5</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">CSS3</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">GitHub Pages</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <a href="https://durgagovind1443.github.io/acc-2026/"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+              <span>Launch Live Site</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: Digital Notice Board -->
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-blue-500/10 text-blue-300 border border-blue-500/20">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i> Campus Utility
+              </span>
+              <a href="https://github.com/durgagovind1443" target="_blank" rel="noopener noreferrer"
+                 class="text-slate-400 hover:text-white transition-colors" title="GitHub Repository">
+                <i data-lucide="github" class="w-5 h-5"></i>
+              </a>
+            </div>
+
+            <h3 class="text-xl font-bold text-white">College Digital Notice Board</h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              A centralized online announcement web platform built to streamline campus communication. Enables college administrators to publish, update, and manage official notices in real time while allowing students to view verified updates instantly from any device.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">HTML5</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">CSS3</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">GitHub Pages</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between">
+            <a href="https://durgagovind1443.github.io/digital-announcements/"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-colors">
+              <span>Launch Live Site</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SIH 2026 Problem Statements & Pitch Decks -->
+    <section id="sih" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="reveal flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">02 / Hackathon Architecture</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Smart India Hackathon (SIH) 2026</h2>
+        </div>
+        <p class="text-sm text-slate-400">Team: Smart Gen Innovators • Click to open presentation PDFs</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- SIH 1: Tactical Comms Trainer -->
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-purple-500/15 text-purple-300 border border-purple-500/30">
+                PS ID: SIH26248 • Software
+              </span>
+              <span class="text-xs font-mono text-slate-400">Smart Automation</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Tactical Comms Trainer: Decision-Making Under EW Blackouts
+            </h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              A real-time tactical simulation platform featuring Instructor and Trainee consoles on a 2D map. Simulates electronic warfare (EW) signal degradation, latency, packet loss, and radio blackouts while capturing trainee decision rationale and generating automated After-Action Review (AAR) PDF reports.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Node.js</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Socket.io</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Leaflet.js</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Firebase</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">jsPDF</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <a href="https://drive.google.com/file/d/1v14izGNalVdN1QU-uWrpKn2tJ_YIXZL2/view?usp=drivesdk"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-purple-500/15 text-purple-200 border border-purple-500/35 hover:bg-purple-500 hover:text-white transition-all">
+              <i data-lucide="file-sliders" class="w-4 h-4"></i>
+              <span>Open Pitch Deck (PDF)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- SIH 2: Smart Medical Waste System -->
+        <article class="reveal glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                PS ID: SIH26115 • Software
+              </span>
+              <span class="text-xs font-mono text-slate-400">MedTech / HealthTech</span>
+            </div>
+
+            <h3 class="text-xl font-bold text-white">
+              Smart Medical Waste System
+            </h3>
+            <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+              A safe, traceable point-of-care biomedical waste collection and segregation workflow. Combines QR/RFID ward scanning, assistive AI mismatch alerts with mandatory human staff confirmation, offline edge queueing, and an auditable hospital supervisor dashboard.
+            </p>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">ESP32</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">FastAPI</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">PostgreSQL</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">MQTT</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300">Flutter / React</span>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <a href="https://drive.google.com/file/d/1kkNcWg2-9cpUNbiZ4oByIokqK3AUoUYj/view?usp=drivesdk"
+               target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500/15 text-emerald-200 border border-emerald-500/35 hover:bg-emerald-500 hover:text-dark-950 transition-all">
+              <i data-lucide="file-sliders" class="w-4 h-4"></i>
+              <span>Open Pitch Deck (PDF)</span>
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills & AI-Assisted Workflow -->
+    <section id="skills" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="reveal mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">03 / Capabilities</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Technical Stack &amp; Builder Workflow</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Core Workflow -->
+        <div class="reveal glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">AI-Assisted Workflow</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>• AI-Assisted Development</li>
+            <li>• Prompt Engineering</li>
+            <li>• Rapid Prototyping</li>
+            <li>• End-to-End Deployment</li>
+          </ul>
+        </div>
+
+        <!-- Programming Languages -->
+        <div class="reveal glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+            <i data-lucide="code-2" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Languages</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>• Python</li>
+            <li>• C Programming</li>
+            <li>• JavaScript (ES6+)</li>
+          </ul>
+        </div>
+
+        <!-- Web & Databases -->
+        <div class="reveal glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-4">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Web &amp; Databases</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>• HTML5 &amp; CSS3</li>
+            <li>• Firebase Realtime DB</li>
+            <li>• Responsive UI Design</li>
+          </ul>
+        </div>
+
+        <!-- Tools & Platforms -->
+        <div class="reveal glass-card rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+            <i data-lucide="terminal" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-white text-base">Tools &amp; Platforms</h3>
+          <ul class="mt-3 space-y-2 text-sm text-slate-300">
+            <li>• Git &amp; GitHub Pages</li>
+            <li>• Render Cloud</li>
+            <li>• VS Code &amp; Google Colab</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Leadership -->
+    <section id="education" class="py-16 px-4 sm:px-6 max-w-6xl mx-auto">
+      <div class="reveal mb-10">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">04 / Background</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Education &amp; Campus Leadership</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Education Card -->
+        <div class="reveal glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Academic Background</h3>
+          </div>
+
+          <div class="border-l-2 border-cyan-500/40 pl-4 space-y-4">
+            <div>
+              <div class="flex flex-wrap justify-between items-center gap-1">
+                <h4 class="font-semibold text-white text-sm sm:text-base">B.Tech – CSE (Data Science)</h4>
+                <span class="text-xs font-mono text-cyan-300">2025 – 2029</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Avanthi Institute of Engineering &amp; Technology • CGPA: 6.75</p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between items-center gap-1">
+                <h4 class="font-semibold text-white text-sm sm:text-base">Intermediate (Class XII – BIEAP)</h4>
+                <span class="text-xs font-mono text-slate-400">2025</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Sri Chaitanya Junior College, Visakhapatnam • 603 / 1000</p>
+            </div>
+
+            <div>
+              <div class="flex flex-wrap justify-between items-center gap-1">
+                <h4 class="font-semibold text-white text-sm sm:text-base">Secondary School (Class X – SSC)</h4>
+                <span class="text-xs font-mono text-slate-400">2023</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-400 mt-0.5">AMAA English Medium Aided School • 432 / 600</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Achievements Card -->
+        <div class="reveal glass-card rounded-2xl p-6 sm:p-7 space-y-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Leadership &amp; Achievements</h3>
+          </div>
+
+          <ul class="space-y-4 text-sm text-slate-300">
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Google Student Ambassador</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Certified Campus Ambassador promoting AI &amp; developer tools among peers.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Class Representative (CR)</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Elected student representative for B.Tech CSE (Data Science) section.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <i data-lucide="check-circle-2" class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i>
+              <div>
+                <p class="font-semibold text-white">Smart India Hackathon (SIH) 2026 Participant</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Built software solutions for 2 national problem statements (SIH26248 &amp; SIH26115).</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Direct App Launch Buttons -->
+    <section id="contact" class="py-20 px-4 sm:px-6 max-w-4xl mx-auto text-center">
+      <div class="reveal glass-card rounded-3xl p-8 sm:p-12 border border-cyan-500/20">
+        <span class="font-mono text-xs uppercase tracking-widest text-cyan-400">05 / Connect</span>
+        <h2 class="text-2xl sm:text-4xl font-bold text-white mt-2">Let’s Work Together</h2>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+          Looking for a dedicated Data Science, Analytics, or Cybersecurity intern? Reach out directly via Email or WhatsApp—one click opens the app right away.
+        </p>
+
+        <!-- Direct Email & WhatsApp App Buttons -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a href="mailto:jdurgagovind7@gmail.com?subject=Internship%20Opportunity%20-%20Javvadi%20Durga%20Govind&body=Hi%20Govind,%0A%0AI%20reviewed%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20internship%20opportunity."
+             class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/25 hover:opacity-95 transition-all">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+            <span>Open Email App</span>
+          </a>
+
+          <a href="https://wa.me/919182232328?text=Hi%20Govind,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20regarding%20an%20internship."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl font-semibold text-sm bg-emerald-500 text-dark-950 font-bold shadow-lg shadow-emerald-500/20 hover:bg-emerald-400 transition-all">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Chat on WhatsApp</span>
+          </a>
+
+          <button id="copy-email-btn"
+                  class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl font-semibold text-sm bg-dark-800 text-slate-200 border border-white/10 hover:border-cyan-400/50 transition-all">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            <span id="copy-email-text">Copy Email</span>
+          </button>
+        </div>
+
+        <p class="mt-6 text-xs font-mono text-slate-400">
+          jdurgagovind7@gmail.com • +91 91822 32328 • Visakhapatnam, Andhra Pradesh
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/5 py-8 px-4 text-center text-xs text-slate-500">
+    <p>© 2026 Javvadi Durga Govind. Built with AI-Assisted Workflows &amp; Deployed on GitHub Pages.</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Copy Email Button
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyText = document.getElementById('copy-email-text');
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('jdurgagovind7@gmail.com').then(() => {
+        copyText.textContent = 'Copied!';
+        setTimeout(() => {
+          copyText.textContent = 'Copy Email';
+        }, 2000);
+      });
+    });
+  </script>
+</body>
+</html>
